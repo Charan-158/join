@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Join Button</title>
+  <style>
+    body {
+      height: 100vh;
+      background: #f9f9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    :root {
+      --white: #ffffff;
+      --purple-300: #9239ff;
+      --purple-400: #6e00ff;
+      --purple-500: #5000b8;
+      --purple-100: #d0a4ff;
+      --purple-shadow: rgba(144, 70, 255, 0.3);
+    }
+
+    .btn {
+      position: relative;
+      padding: 16px 36px;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--white);
+      background: linear-gradient(145deg, var(--purple-400), var(--purple-500));
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      box-shadow: 
+        0 6px 12px var(--purple-shadow), 
+        inset 0 -4px 6px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) rotateX(5deg);
+      box-shadow: 
+        0 12px 24px var(--purple-shadow), 
+        inset 0 -6px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .btn svg.arrow {
+      width: 24px;
+      height: 24px;
+      margin-left: 14px;
+      stroke: var(--white);
+      stroke-width: 2;
+      fill: none;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover svg.arrow {
+      transform: translateX(8px);
+    }
+
+    .splash {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      animation: rotate 6s linear infinite;
+      pointer-events: none;
+    }
+
+    .splash path {
+      stroke: var(--purple-100);
+      stroke-width: 2;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    @keyframes rotate {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Ripple Effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      animation: ripple-effect 0.6s linear;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes ripple-effect {
+      from {
+        transform: scale(0);
+        opacity: 0.8;
+      }
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="btn" onclick="handleClick(event)">
+    <div class="splash">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 208" width="342" height="80">
+        <path d="M34.4559 99.7837C43.1964 99.7837 60.064 98.5748 67.4631 120.002 104.485 115.5 97.5632 1.55 67.5632" />
+        <path d="M209.28 99.7837C226.725 99.7837 240.682 106.973 246.0002 122.0002 286.0002 105.0002 300.0002 105.0002" />
+        <path d="M217.096 88.0444C249.428 133.694 299.096 99.7837 319.712 26.5727" />
+      </svg>
+    </div>
+    <span id="btn-label">Join Now</span>
+    <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 208">
+      <path d="M8 104H334M238 8L334 104L238 200" />
+    </svg>
+  </button>
+
+  <script>
+    let toggled = false;
+
+    function handleClick(e) {
+      const btn = e.currentTarget;
+      const label = document.getElementById('btn-label');
+
+      // Ripple effect
+      const ripple = document.createElement("span");
+      ripple.classList.add("ripple");
+
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      ripple.style.width = ripple.style.height = `${Math.max(rect.width, rect.height)}px`;
+
+      btn.appendChild(ripple);
+
+      ripple.addEventListener("animationend", () => {
+        ripple.remove();
+      });
+
+      // Toggle label text
+      if (!toggled) {
+        label.textContent = "Join Today";
+      } else {
+        label.textContent = "Join Now";
+      }
+      toggled = !toggled;
+    }
+  </script>
+
+</body>
+</html>
